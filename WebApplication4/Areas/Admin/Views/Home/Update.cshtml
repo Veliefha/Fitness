@@ -1,0 +1,36 @@
+﻿@using WebApplication4.Models
+@model Slide
+
+<div class="row">
+    <div class="col-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Update Trainer</h4>
+
+                <form asp-action="Update" asp-route-id="@Model.Id" method="post">
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Job</label>
+                        <input asp-for="Job" class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea asp-for="Description" class="form-control"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning">Update</button>
+                    <a asp-action="Index" class="btn btn-light">Cancel</a>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
